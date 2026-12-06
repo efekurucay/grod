@@ -80,7 +80,10 @@ class ScrollPauseActivity : Activity() {
             setPadding(0, ui.dp(24), 0, 0)
         }
         page.addView(buttons)
-        page.addView(ui.button("Plan a break") { planBreak() },
+        val breaksLeft = BreakStore(this).left()
+        val breakEntry = if (breaksLeft > 0) ui.button("Plan a break · $breaksLeft left today") { planBreak() }
+        else ui.muted("No planned breaks left today", 16f)
+        page.addView(breakEntry,
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
                 gravity = Gravity.CENTER_HORIZONTAL
                 topMargin = ui.dp(12)
@@ -129,7 +132,7 @@ class ScrollPauseActivity : Activity() {
     }
 
     private fun planBreak() {
-        val duration = ui.input("Minutes").apply { inputType = InputType.TYPE_CLASS_NUMBER }
+        val duration = ui.input("Minutes (1–${PlannedBreaks.MAX_MINUTES})").apply { inputType = InputType.TYPE_CLASS_NUMBER }
         val intention = ui.input("What will you do?").apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
         }
@@ -150,9 +153,11 @@ class ScrollPauseActivity : Activity() {
             val minutes = duration.text.toString().toIntOrNull()
             val plan = intention.text.toString().trim()
             when {
-                minutes == null || minutes <= 0 -> duration.error = "Enter a positive number of minutes"
+                minutes == null || minutes !in 1..PlannedBreaks.MAX_MINUTES ->
+                    duration.error = "Enter 1–${PlannedBreaks.MAX_MINUTES} minutes"
                 plan.isEmpty() -> intention.error = "Enter what you will do"
                 !decided -> {
+                    BreakStore(this).take()
                     GrodService.session.startBreak(SystemClock.elapsedRealtime(), minutes)
                     dialog.dismiss()
                     decide("planned-break", minutes * 60_000L, plan)

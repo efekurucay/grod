@@ -1,7 +1,6 @@
 ## What's new
 
-- **Plan a break on Android.** Tap **Plan a break** on the scroll pause screen, enter how many minutes you need and what you intend to do, then tap **Start**. Scroll pauses resume after the break. This works even when your packs are empty, and the duration and intention are kept in grod's on-device history.
-- **Hide Instagram Explore recommendations on Android.** Turn on **grod · Instagram Explore** under Android's accessibility settings from grod's **Instagram Explore** settings. The service covers recommendations while the Instagram rule is enabled and keeps search available.
+- **Planned breaks are limited (Android).** **Plan a break** on the scroll pause screen now gives 3 breaks a day of 1 to 15 minutes each. The button shows how many are left today, and when none are, the pause screen says so. The night wait of the opening check never offers a break.
 
 ## Install
 
