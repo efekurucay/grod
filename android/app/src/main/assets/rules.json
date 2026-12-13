@@ -149,6 +149,9 @@
       },
       {
         "category": "reminder"
+      },
+      {
+        "package": "com.google.android.apps.messaging"
       }
     ],
     "keepDays": 30,
@@ -181,5 +184,5 @@
     "minutes": 5,
     "refilled": "2026-11-21T13:25:07.619Z"
   },
-  "revision": "0b654a3c151e"
+  "revision": "63ae36e44d98"
 }

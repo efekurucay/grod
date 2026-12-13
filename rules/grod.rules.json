@@ -149,6 +149,9 @@
       },
       {
         "category": "reminder"
+      },
+      {
+        "package": "com.google.android.apps.messaging"
       }
     ],
     "keepDays": 30,
