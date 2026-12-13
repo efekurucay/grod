@@ -1,6 +1,7 @@
 ## What's new
 
-- **Planned breaks are limited (Android).** **Plan a break** on the scroll pause screen now gives 3 breaks a day of 1 to 15 minutes each. The button shows how many are left today, and when none are, the pause screen says so. The night wait of the opening check never offers a break.
+- **Shorter planned breaks (Android).** A break on the scroll pause screen lasts 1 to 10 minutes. There are still 3 a day.
+- **Text messages arrive at once.** The default rules let the Messages app's notifications through instead of holding them for the next delivery.
 
 ## Install
 
