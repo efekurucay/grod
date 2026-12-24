@@ -22,6 +22,7 @@ import android.text.InputType
 import android.text.TextWatcher
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
@@ -64,6 +65,33 @@ class LauncherActivity : Activity() {
     private val onStoreChanged: () -> Unit = { render() }
     private val packagesChanged = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) = load()
+    }
+
+    private var swipeStart: List<Pair<Float, Float>> = emptyList()
+    private var swipeHandled = false
+
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                swipeHandled = false
+                swipeStart = emptyList()
+            }
+            MotionEvent.ACTION_POINTER_DOWN -> {
+                swipeStart = List(event.pointerCount) { event.getX(it) to event.getY(it) }
+            }
+            MotionEvent.ACTION_POINTER_UP, MotionEvent.ACTION_CANCEL -> swipeStart = emptyList()
+            MotionEvent.ACTION_MOVE -> if (!swipeHandled && isQuickSwipe(
+                    swipeStart, event.pointerCount, ui.dp(64), event::getX, event::getY
+                )) {
+                swipeHandled = true
+                val cancel = MotionEvent.obtain(event)
+                cancel.action = MotionEvent.ACTION_CANCEL
+                super.dispatchTouchEvent(cancel)
+                cancel.recycle()
+                sendBroadcast(Intent("dev.grod.OPEN_QUICK").setPackage("dev.grod.quick"))
+            }
+        }
+        return swipeHandled || super.dispatchTouchEvent(event)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

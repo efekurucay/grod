@@ -232,3 +232,11 @@ object Launcher {
             .map { it.first }
     }
 }
+
+internal inline fun isQuickSwipe(
+    start: List<Pair<Float, Float>>, fingers: Int, threshold: Int,
+    x: (Int) -> Float, y: (Int) -> Float,
+): Boolean = fingers in 2..3 && start.size == fingers && start.indices.all {
+    val dy = y(it) - start[it].second
+    dy >= threshold && dy > kotlin.math.abs(x(it) - start[it].first)
+}

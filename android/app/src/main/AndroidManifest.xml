@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <permission android:name="dev.grod.permission.OPEN_QUICK" android:protectionLevel="signature" />
+    <uses-permission android:name="dev.grod.permission.OPEN_QUICK" />
+
     <!-- Only for the optional rules URL. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Do Not Disturb while notifications are batched. -->

@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "grod"
 include(":app")
+include(":quick")

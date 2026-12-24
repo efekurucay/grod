@@ -213,3 +213,17 @@ class LauncherTest {
         assertEquals(listOf(maps), Launcher.search(all, "maps", emptySet()))
     }
 }
+
+class QuickSwipeTest {
+    @Test fun requiresTwoOrThreeDownwardPaths() {
+        fun swipe(n: Int, dx: Float = 0f, lastDy: Float = 64f) =
+            isQuickSwipe(List(n) { 0f to 100f }, n, 64, { dx }, { if (it == n - 1) 100f + lastDy else 164f })
+        assertTrue(swipe(2))
+        assertTrue(swipe(3))
+        assertFalse(swipe(1))
+        assertFalse(swipe(4))
+        assertFalse(swipe(2, dx = 70f))
+        assertFalse(swipe(3, lastDy = 63f))
+        assertFalse(swipe(2, lastDy = -80f))
+    }
+}
