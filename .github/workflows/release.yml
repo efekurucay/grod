@@ -1,6 +1,6 @@
 name: release
 
-# Push a tag like v0.2.0: builds the signed APK and the extension zip and publishes them as a GitHub release.
+# Push a tag like v0.2.0: builds both signed APKs and the extension zip and publishes them as a GitHub release.
 on:
   push:
     tags: ['v*']
@@ -27,7 +27,8 @@ jobs:
           # Android needs a growing integer: 0.2.3 -> 203.
           echo "code=$((major * 10000 + minor * 100 + patch))" >> "$GITHUB_OUTPUT"
 
-      - name: Android APK
+      - name: Android APKs
+        id: android
         working-directory: android
         env:
           GROD_KEYSTORE_PASSWORD: ${{ secrets.GROD_KEYSTORE_PASSWORD }}
@@ -37,9 +38,18 @@ jobs:
           echo "${{ secrets.GROD_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/grod-release.jks"
           export GROD_KEYSTORE_FILE="$RUNNER_TEMP/grod-release.jks"
           ./gradlew --no-daemon assembleRelease -PgrodVersionName=${{ steps.v.outputs.name }} -PgrodVersionCode=${{ steps.v.outputs.code }}
-          apk="$(find app/build/outputs/apk/release -name '*.apk' | head -1)"
-          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify "$apk"
-          cp "$apk" "$RUNNER_TEMP/grod-${{ steps.v.outputs.name }}.apk"
+          signer="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          app="$RUNNER_TEMP/grod-${{ steps.v.outputs.name }}.apk"
+          cp app/build/outputs/apk/release/grod-${{ steps.v.outputs.name }}.apk "$app"
+          metadata=quick/build/outputs/apk/release/output-metadata.json
+          version="$(jq -er '.elements[0].versionName' "$metadata")"
+          quick="$RUNNER_TEMP/grod-quick-$version.apk"
+          "$signer" sign --ks "$GROD_KEYSTORE_FILE" --ks-key-alias "$GROD_KEY_ALIAS" \
+            --ks-pass env:GROD_KEYSTORE_PASSWORD --key-pass env:GROD_KEY_PASSWORD \
+            --out "$quick" quick/build/outputs/apk/release/quick-release-unsigned.apk
+          "$signer" verify "$app"
+          "$signer" verify "$quick"
+          echo "quick=$quick" >> "$GITHUB_OUTPUT"
 
       - name: Browser extension
         working-directory: extension
@@ -54,6 +64,7 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" \
             "$RUNNER_TEMP/grod-${{ steps.v.outputs.name }}.apk" \
+            "${{ steps.android.outputs.quick }}" \
             "$RUNNER_TEMP/grod-extension-${{ steps.v.outputs.name }}.zip" \
             --title "grod ${{ steps.v.outputs.name }}" \
             --notes-file docs/release-notes.md

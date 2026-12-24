@@ -1,11 +1,19 @@
 ## What's new
 
-- **Shorter planned breaks (Android).** A break on the scroll pause screen lasts 1 to 10 minutes. There are still 3 a day.
-- **Text messages arrive at once.** The default rules let the Messages app's notifications through instead of holding them for the next delivery.
+- **Grod Quick 0.1.0** is a separate Android app for launching apps and searching saved clipboard text. You can install it on its own.
+- **Grod 0.11.0** adds a shortcut on the Grod home screen. With Quick’s edge service running, swipe down with two or three fingers to open search.
 
 ## Install
 
-**Android** (Android 8+)
+**Grod Quick** (Android 8+)
+
+1. Install `grod-quick-0.1.0.apk`, grant permission to display over other apps, then tap **Kenar çizgisini aç**.
+2. Tap the right edge handle to search or drag to an app. Swipe up on the handle for clipboard history. Recording is off by default. If enabled, opening the clipboard tab saves the current text locally, including unmarked secrets.
+3. The three-finger shortcut outside the launcher requires the optional [P30 Pro ADB helper](https://github.com/efekurucay/grod/blob/v0.11.0/docs/quick.md#optional-p30-pro-gesture). It is separate from the APK and needs restarting after reboot.
+
+A debug-signed Quick installation cannot update in place to this release. Uninstalling clears Quick’s local history and settings.
+
+**Grod** (Android 8+)
 1. Download `grod-<version>.apk` below and open it on the phone. Allow installing from your browser or file manager when asked.
 2. Open grod and follow the checklist at the top: turn on the grod accessibility service, then notification access, Do Not Disturb access and usage access.
    - On Android 13 and newer, the accessibility switch is greyed out for sideloaded apps at first. Go to Settings → Apps → grod → ⋮ → **Allow restricted settings**, then try again.
@@ -17,4 +25,4 @@
 
 **macOS menu bar app, CLI and the AI-agent workflow:** clone the repository and follow the README.
 
-Signed with the grod release key. Updates install over the previous version.
+Both APKs are signed with the Grod release key.
