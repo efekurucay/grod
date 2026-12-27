@@ -5,7 +5,7 @@ import java.time.LocalDate
 
 /** Planned breaks (docs/rules.md, "Scroll pause", item 7): few a day, each short, so a break stays a choice. */
 object PlannedBreaks {
-    const val PER_DAY = 3
+    const val PER_DAY = 2
     const val MAX_MINUTES = 10
 }
 

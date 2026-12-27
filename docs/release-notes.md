@@ -1,7 +1,8 @@
 ## What's new
 
-- **Grod Quick 0.1.0** is a separate Android app for launching apps and searching saved clipboard text. You can install it on its own.
-- **Grod 0.11.0** adds a shortcut on the Grod home screen. With Quick’s edge service running, swipe down with two or three fingers to open search.
+- **Two planned breaks a day (Android).** **Plan a break** on the scroll pause screen gives 2 breaks a day, each 1 to 10 minutes.
+- **Clearer notification numbers.** `grod phone` statistics and the weekly review leave out two background entries that repeat all day: Android's "Choose input method" and WhatsApp's "Checking for new messages".
+- **Garanti BBVA notifications arrive at once** with the default rules.
 
 ## Install
 
