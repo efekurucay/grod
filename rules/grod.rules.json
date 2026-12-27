@@ -152,6 +152,9 @@
       },
       {
         "package": "com.google.android.apps.messaging"
+      },
+      {
+        "package": "com.garanti.cepsubesi"
       }
     ],
     "keepDays": 30,

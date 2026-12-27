@@ -152,6 +152,9 @@
       },
       {
         "package": "com.google.android.apps.messaging"
+      },
+      {
+        "package": "com.garanti.cepsubesi"
       }
     ],
     "keepDays": 30,
@@ -184,5 +187,5 @@
     "minutes": 5,
     "refilled": "2026-11-21T13:25:07.619Z"
   },
-  "revision": "63ae36e44d98"
+  "revision": "c5991cbbc5f5"
 }
