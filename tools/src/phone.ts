@@ -101,11 +101,16 @@ export function readPhone(days: number, serial = grodPhone()) {
 const top = (counts: Map<string, number>, n = 10) =>
   [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, n);
 
+/** Entries apps post for their own background work, over and over: nobody sees them as a message, and they drown the real counts. */
+const isBackground = (n: NotificationEvent) =>
+  (n.pkg === 'android' && n.title === 'Choose input method') ||
+  (n.pkg === 'com.whatsapp' && n.text === 'Checking for new messages');
+
 /** The numbers an agent needs to see what pulls the user in, without dumping message text. */
 export type Logs = { notifications: NotificationEvent[]; events: RuleEvent[] };
 
 export function summarize(days: number, logs: Logs, usage: Usage | null) {
-  const posted = logs.notifications.filter((n) => n.e === 'posted');
+  const posted = logs.notifications.filter((n) => n.e === 'posted' && !isBackground(n));
   const byApp = new Map<string, number>();
   const heldByApp = new Map<string, number>();
   for (const n of posted) {

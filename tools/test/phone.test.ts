@@ -33,6 +33,21 @@ test('summarize counts per app, held, withdrawn and actions per rule', () => {
   assert.deepEqual(s.screenTimeMinutes, [{ pkg: 'com.instagram.android', minutes: 60 }]);
 });
 
+test('summarize leaves out background entries but keeps real ones from the same apps', () => {
+  const s = summarize(7, {
+    notifications: [
+      n({ pkg: 'android', app: 'System', title: 'Choose input method' }),
+      n({ pkg: 'android', app: 'System', title: 'USB debugging started' }),
+      n({ title: 'WhatsApp', text: 'Checking for new messages' }),
+      n({ title: 'WhatsApp', text: 'Ayşe: geliyor musun?', held: true }),
+    ],
+    events: [],
+  }, null);
+  assert.equal(s.notifications.total, 2);
+  assert.equal(s.notifications.byHour.reduce((a, b) => a + b, 0), 2);
+  assert.deepEqual(s.notifications.topApps, [{ app: 'System', count: 1, held: 0 }, { app: 'WhatsApp', count: 1, held: 1 }]);
+});
+
 test('search finds text, filters by app and by withdrawn', () => {
   assert.equal(searchNotifications(logs, { query: 'GELİYOR' }).length, 1);
   assert.equal(searchNotifications(logs, { app: 'instagram' }).length, 1);
